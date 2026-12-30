@@ -58,3 +58,27 @@ python results/make_plots.py
 python -m bench.run_isocore --mode local
 # Untuk mode klaster, jalankan dask-scheduler & dask-worker di 3 laptop terlebih dahulu
 python results/make_isocore_plot.py
+
+```
+
+## 4. Uji Iso-Core Klaster 3 Laptop (Topologi & Ringkasan Hasil)
+
+Eksperimen perbandingan *Iso-Core* dijalankan dengan konfigurasi identik **3 worker (1 thread/worker)** pada jaringan lokal Wi-Fi/hotspot pribadi.
+
+| Node | Suffix IP Lokal | Peran | CPU (Fisik / Logis) | RAM | Mode Daya |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Laptop 1 (`LAPTOP-BM9JT2RQ`) | `.122` | Scheduler + Worker 1 | 6 core / 12 thread | 3.7 GB (WSL2) | Terhubung charger |
+| Laptop 2 | `.168` | Worker 2 | (lengkapi sesuai spesifikasi) | (lengkapi) | Terhubung charger |
+| Laptop 3 | `.120` | Worker 3 | (lengkapi sesuai spesifikasi) | (lengkapi) | Terhubung charger |
+
+- **Media koneksi:** Wi-Fi Hotspot pribadi (rata-rata & sebaran latensi `ping` antar-node: lengkapi dari log uji jaringan).
+- **Validasi kebenaran & akurasi:** Seluruh pendekatan (`joblib`, `dask threads`, `dask processes` pada partisi `2, 8, 32`) lolos uji kebenaran dengan **akurasi *split test* SmSA asli sebesar 0.7640 (76,40%)**. Bukti output tersimpan di `results/correctness_output.txt`.
+- **Visualisasi:**
+  - `results/plots/fig1_time_vs_size.png` — Waktu eksekusi vs ukuran data.
+  - `results/plots/fig2_peak_ram.png` — Perbandingan *peak RAM*.
+  - `results/plots/fig3_dask_partitions.png` — Pengaruh variasi jumlah partisi Dask.
+  - `results/plots/fig4_isocore.png` — Perbandingan *Iso-Core* lokal (`p=3`) vs klaster 3 laptop (`p=3`).
+
+## 5. Pengungkapan Penggunaan AI
+
+Proyek ini menggunakan bantuan asisten AI (Google Gemini) untuk debugging kode, penyusunan skrip visualisasi (`make_isocore_plot.py`), perapian struktur `README.md`, dan diskusi analisis performa. Seluruh eksekusi eksperimen, validasi kebenaran (`tests/test_correctness.py`), serta verifikasi data hasil pengujian dijalankan dan diperiksa secara mandiri oleh tim.
