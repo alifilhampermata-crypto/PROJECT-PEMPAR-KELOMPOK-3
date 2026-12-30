@@ -1,0 +1,8 @@
+Akurasi Split Test SmSA asli: 0.7640
+[LOLOS] joblib (p=4, chunks=8)
+[LOLOS] dask (threads, part=2)
+[LOLOS] dask (threads, part=8)
+[LOLOS] dask (threads, part=32)
+[LOLOS] dask (processes, part=2)
+[LOLOS] dask (processes, part=8)
+[LOLOS] dask (processes, part=32)

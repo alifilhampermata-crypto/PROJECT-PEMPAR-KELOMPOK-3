@@ -1,0 +1,20 @@
+# Environment & cache
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Data mentah & data primer institusi (JANGAN UPLOAD!)
+data/verified/
+data/*.csv
+data/*.xlsx
+data/*.parquet
+data/*.jsonl
+*.local
+
+# File sistem
+.DS_Store
+Thumbs.db
+
+verified/
+
