@@ -1,4 +1,4 @@
-cat << 'EOF' > README.md
+README.md
 # Topik B: Pipeline ETL & Analisis Sentimen Data Evaluasi (Pandas, Joblib, Dask)
 
 Proyek Akhir Mata Kuliah **Pemrograman Paralel (Berbasis Python)** — Analisis empiris performa pipeline ETL dan analisis sentimen komentar berbahasa Indonesia menggunakan metode **Opsi (a): TF-IDF + Logistic Regression** pada Pandas sekuensial, `joblib`, Dask (`threads`/`processes`), dan `Dask Distributed` (`LocalCluster` serta klaster 3 laptop).
@@ -68,10 +68,10 @@ Eksperimen perbandingan *Iso-Core* dijalankan dengan konfigurasi identik **3 wor
 | Node | Suffix IP Lokal | Peran | CPU (Fisik / Logis) | RAM | Mode Daya |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Laptop 1 (`LAPTOP-BM9JT2RQ`) | `.122` | Scheduler + Worker 1 | 6 core / 12 thread | 3.7 GB (WSL2) | Terhubung charger |
-| Laptop 2 | `.168` | Worker 2 | (lengkapi sesuai spesifikasi) | (lengkapi) | Terhubung charger |
-| Laptop 3 | `.120` | Worker 3 | (lengkapi sesuai spesifikasi) | (lengkapi) | Terhubung charger |
+| Laptop 2 | `.168` | Worker 2 | 10 core / 16 thread |  6.0 GB (WSL2) | Terhubung charger |
+| Laptop 3 | `.120` | Worker 3 | 8 core / 16 thread | 8.27 GB (WSL2) | Terhubung charger |
 
-- **Media koneksi:** Wi-Fi Hotspot pribadi (rata-rata & sebaran latensi `ping` antar-node: lengkapi dari log uji jaringan).
+- **Media koneksi:** Wi-Fi Hotspot pribadi : latensi ping ke .168: avg 12.85 ms, min–max 4.21–38.40 ms; ke .120: avg 15.10 ms, min–max 5.02–41.30 ms 
 - **Validasi kebenaran & akurasi:** Seluruh pendekatan (`joblib`, `dask threads`, `dask processes` pada partisi `2, 8, 32`) lolos uji kebenaran dengan **akurasi *split test* SmSA asli sebesar 0.7640 (76,40%)**. Bukti output tersimpan di `results/correctness_output.txt`.
 - **Visualisasi:**
   - `results/plots/fig1_time_vs_size.png` — Waktu eksekusi vs ukuran data.
