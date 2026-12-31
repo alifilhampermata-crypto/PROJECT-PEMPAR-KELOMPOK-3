@@ -1,4 +1,9 @@
 README.md
+ALIF ILHAM PERMATA - 2411511012
+MUHAMMAD ZULVI PRAWIRA - 2411512020
+ADAM MAULANA - 2411513032
+
+
 # Topik B: Pipeline ETL & Analisis Sentimen Data Evaluasi (Pandas, Joblib, Dask)
 
 Proyek Akhir Mata Kuliah **Pemrograman Paralel (Berbasis Python)** — Analisis empiris performa pipeline ETL dan analisis sentimen komentar berbahasa Indonesia menggunakan metode **Opsi (a): TF-IDF + Logistic Regression** pada Pandas sekuensial, `joblib`, Dask (`threads`/`processes`), dan `Dask Distributed` (`LocalCluster` serta klaster 3 laptop).
