@@ -6,3 +6,6 @@ Akurasi Split Test SmSA asli: 0.7640
 [LOLOS] dask (processes, part=2)
 [LOLOS] dask (processes, part=8)
 [LOLOS] dask (processes, part=32)
+[LOLOS] dask_distributed_local (p=4, part=2)
+[LOLOS] dask_distributed_local (p=4, part=8)
+[LOLOS] dask_distributed_local (p=4, part=32)
