@@ -20,17 +20,26 @@ summary = (
     .sort_values(["n_rows", "approach", "npartitions"])
 )
 
-# Hitung Absolute Speedup, Efficiency, dan Karp-Flatt (p=4) vs pandas_seq
-base = summary[summary["approach"] == "pandas_seq"][["n_rows", "median_sec"]].rename(
+# 1. Absolute Speedup (terhadap baseline sekuensial murni: pandas_seq)
+base_abs = summary[summary["approach"] == "pandas_seq"][["n_rows", "median_sec"]].rename(
     columns={"median_sec": "t1_abs"}
 )
-summary = summary.merge(base, on="n_rows", how="left")
+summary = summary.merge(base_abs, on="n_rows", how="left")
 summary["speedup_abs"] = summary["t1_abs"] / summary["median_sec"]
+
+# 2. Relative Speedup (terhadap kode paralel p=1: joblib_p1)
+base_rel = summary[summary["approach"] == "joblib_p1"][["n_rows", "median_sec"]].rename(
+    columns={"median_sec": "t1_rel"}
+)
+summary = summary.merge(base_rel, on="n_rows", how="left")
+summary["speedup_rel"] = summary["t1_rel"] / summary["median_sec"]
+
 
 def calc_eff(row):
     if "p4" in row["approach"]:
         return row["speedup_abs"] / 4.0
     return 1.0
+
 
 def calc_kf(row):
     if "p4" in row["approach"] and row["speedup_abs"] > 0:
@@ -38,12 +47,16 @@ def calc_kf(row):
         return (1.0 / row["speedup_abs"] - 1.0 / p) / (1.0 - 1.0 / p)
     return 0.0
 
+
 summary["efficiency_p4"] = summary.apply(calc_eff, axis=1)
 summary["karp_flatt"] = summary.apply(calc_kf, axis=1)
 summary.to_csv("results/benchmark_summary.csv", index=False)
 
-print("=== RINGKASAN METRIK (p=4 vs pandas_seq) ===")
-cols = ["scale", "approach", "npartitions", "median_sec", "speedup_abs", "efficiency_p4", "karp_flatt", "median_ram_mb"]
+print("=== RINGKASAN METRIK (Absolute vs pandas_seq & Relative vs joblib_p1) ===")
+cols = [
+    "scale", "approach", "npartitions", "median_sec",
+    "speedup_abs", "speedup_rel", "efficiency_p4", "karp_flatt", "median_ram_mb",
+]
 print(summary[cols].to_string(index=False))
 
 # 1. Grafik Waktu Eksekusi vs Ukuran Data (partisi 8 untuk Dask sebagai representasi utama)
